@@ -1,0 +1,20 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: parqueaya
+
+# Reloj del laboratorio: todas las salidas se calculan a esta hora (vacio = hora real)
+parqueaya:
+  hora-actual: "2026-12-10T10:30:00"
+
+management:
+  # shutdown solo para el laboratorio local: POST /actuator/shutdown detiene la app
+  endpoint:
+    shutdown:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health,info,shutdown
